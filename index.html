@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison LS — Artisan Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#">Maison LS</a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#creations">Creations</a>
+      <a href="#order">Order</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav__cart-btn" id="cartBtn" aria-label="Open basket">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <span class="nav__cart-count" id="cartCount" aria-live="polite">0</span>
+    </button>
+    <button class="nav__burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="home">
+    <div class="hero__blobs" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="blob blob--3"></div>
+    </div>
+    <div class="hero__content">
+      <span class="eyebrow">Handcrafted &middot; Made to order</span>
+      <h1>Baked with <em>heart</em>,<br/>shared with joy.</h1>
+      <p class="hero__sub">Small-batch creations made from the finest seasonal ingredients — because every bite should feel like a little celebration.</p>
+      <div class="hero__cta">
+        <a href="#order" class="btn btn--primary">Order Now</a>
+        <a href="#creations" class="btn btn--outline">Our Creations</a>
+      </div>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__plate">
+        <div class="hero__plate-ring hero__plate-ring--3"></div>
+        <div class="hero__plate-ring hero__plate-ring--2"></div>
+        <div class="hero__plate-ring hero__plate-ring--1"></div>
+        <div class="hero__plate-center">
+          <div class="hero__plate-dot"></div>
+        </div>
+        <div class="hero__petal hero__petal--1"></div>
+        <div class="hero__petal hero__petal--2"></div>
+        <div class="hero__petal hero__petal--3"></div>
+        <div class="hero__petal hero__petal--4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Creations ── -->
+  <section class="section creations-section" id="creations">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our craft</span>
+        <h2>Seasonal Creations</h2>
+        <p>Each piece is handmade to order. No shortcuts — just slow, intentional baking.</p>
+      </div>
+      <div class="creations-grid">
+        <div class="creation-card creation-card--tall">
+          <div class="creation-card__img img--croissant"></div>
+          <div class="creation-card__body">
+            <h3>Croissants au Beurre</h3>
+            <p>Flaky, buttery layers that shatter just right — made with AOP butter and a 72-hour dough.</p>
+          </div>
+        </div>
+        <div class="creation-card">
+          <div class="creation-card__img img--citron"></div>
+          <div class="creation-card__body">
+            <h3>Tarte au Citron</h3>
+            <p>Silky lemon curd in a crisp, golden shell, topped with a gentle meringue flame.</p>
+          </div>
+        </div>
+        <div class="creation-card">
+          <div class="creation-card__img img--financier"></div>
+          <div class="creation-card__body">
+            <h3>Financiers</h3>
+            <p>Brown butter, almond meal and a pinch of fleur de sel — the perfect two-bite treat.</p>
+          </div>
+        </div>
+        <div class="creation-card creation-card--wide">
+          <div class="creation-card__img img--entremet"></div>
+          <div class="creation-card__body">
+            <h3>Entremet Pêche &amp; Rose</h3>
+            <p>Delicate peach mousse, rose-scented jelly, and a light almond dacquoise base.</p>
+          </div>
+        </div>
+        <div class="creation-card">
+          <div class="creation-card__img img--brioche"></div>
+          <div class="creation-card__body">
+            <h3>Brioche Tressée</h3>
+            <p>Cloud-soft and pillowy, perfumed with orange blossom water and a touch of honey.</p>
+          </div>
+        </div>
+        <div class="creation-card">
+          <div class="creation-card__img img--sable"></div>
+          <div class="creation-card__body">
+            <h3>Sablés Floraux</h3>
+            <p>Hand-pressed shortbread adorned with dried flowers. Beautiful and delicious.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quote ── -->
+  <section class="quote-section" aria-hidden="true">
+    <div class="container">
+      <blockquote>
+        "The smell of good bread baking, like the sound of lightly flowing water,<br class="br-md" /> is indescribable in its evocation of innocence and delight."
+        <cite>— M.F.K. Fisher</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ── Order ── -->
+  <section class="section order-section" id="order">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Place an order</span>
+        <h2>What would you like?</h2>
+        <p>Select items below, then fill in your details. All orders are confirmed within 24 hours.</p>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="order-form-wrap" id="orderFormWrap">
+        <h3>Complete your order</h3>
+        <div class="order-summary" id="orderSummary"></div>
+        <form class="order-form" id="orderForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First name</label>
+              <input type="text" id="fname" name="fname" required placeholder="Sophie" autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last name</label>
+              <input type="text" id="lname" name="lname" required placeholder="Martin" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required placeholder="sophie@example.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone <span class="label-opt">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="+33 6 00 00 00 00" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="pickdate">Preferred pickup date</label>
+            <input type="date" id="pickdate" name="pickdate" required />
+          </div>
+          <div class="form-group">
+            <label for="notes">Special requests <span class="label-opt">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Allergies, dedications, packaging preferences…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Send Order Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about__visual" aria-hidden="true">
+        <div class="about__ring about__ring--outer"></div>
+        <div class="about__ring about__ring--mid"></div>
+        <div class="about__ring about__ring--inner"></div>
+        <div class="about__accent about__accent--1"></div>
+        <div class="about__accent about__accent--2"></div>
+        <div class="about__accent about__accent--3"></div>
+      </div>
+      <div class="about__text">
+        <span class="eyebrow">The story</span>
+        <h2>Made with care, <em>always</em>.</h2>
+        <p>Maison LS was born from a simple belief: that a well-made pastry can transform an ordinary moment into something truly memorable. Every recipe is tested, tweaked and tasted until it feels just right.</p>
+        <p>We work in small batches, sourcing local and seasonal ingredients whenever possible. There are no shortcuts — just patience, butter, and a whole lot of love.</p>
+        <a href="#contact" class="btn btn--outline">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Say hello</span>
+        <h2>Contact us</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <a href="mailto:hello@maisonls.com">hello@maisonls.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Instagram</span>
+            <a href="#">@maisonls_boulangerie</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Orders</span>
+            <p>Please order 48–72 hours in advance. Custom orders and special occasions welcome.</p>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Pickup</span>
+            <p>By appointment at our home kitchen. Location shared upon confirmation.</p>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="c-name">Name</label>
+            <input type="text" id="c-name" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" required placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" rows="4" required placeholder="Your message…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__logo" href="#">Maison LS</a>
+      <p class="footer__tagline">Small batches. Big love.</p>
+      <p class="footer__copy">&copy; 2026 Maison LS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ── Cart Drawer ── -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping basket">
+    <div class="cart-drawer__head">
+      <h3>Your basket</h3>
+      <button class="cart-drawer__close" id="cartClose" aria-label="Close basket">&times;</button>
+    </div>
+    <div class="cart-drawer__body" id="cartBody">
+      <p class="cart-empty">Your basket is empty.</p>
+    </div>
+    <div class="cart-drawer__foot" id="cartFoot">
+      <div class="cart-total">
+        <span>Estimated total</span>
+        <strong id="cartTotal">€0.00</strong>
+      </div>
+      <a href="#order" class="btn btn--primary btn--full" id="cartCheckout">Go to order form</a>
+    </div>
+  </aside>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

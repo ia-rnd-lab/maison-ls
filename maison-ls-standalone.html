@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison LS — Artisan Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+/* ─────────────────────────────────────────────
+   Maison LS — Stylesheet
+   Palette: Terracotta · Peach · Beige
+───────────────────────────────────────────── */
+
+/* ── Variables ── */
+:root {
+  --bg:           #faf4ee;
+  --bg-alt:       #f5ebe0;
+  --bg-card:      #fdf8f3;
+  --terra:        #c4674a;
+  --terra-light:  #e09070;
+  --terra-pale:   #f0d0c0;
+  --peach:        #f0b898;
+  --peach-light:  #fce8d8;
+  --peach-pale:   #fef4ee;
+  --beige:        #e8d8c4;
+  --beige-dark:   #c8b4a0;
+  --beige-mid:    #d8c8b4;
+  --text:         #3a2010;
+  --text-mid:     #7a5040;
+  --text-light:   #b09080;
+  --border:       #e8d8c8;
+  --white:        #ffffff;
+
+  --font-serif:   'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Jost', system-ui, sans-serif;
+
+  --radius:       18px;
+  --radius-sm:    10px;
+  --radius-full:  999px;
+  --shadow:       0 4px 24px rgba(58, 32, 16, 0.06);
+  --shadow-hover: 0 8px 36px rgba(58, 32, 16, 0.12);
+  --trans:        0.28s ease;
+  --trans-slow:   0.5s ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, textarea, select {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 300;
+}
+::selection { background: var(--terra-pale); color: var(--text); }
+
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 300; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; }
+h3 { font-size: 1.35rem; }
+em { font-style: italic; color: var(--terra); }
+p { color: var(--text-mid); font-size: 1rem; line-height: 1.75; }
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 0.8rem;
+}
+
+/* ── Layout ── */
+.container {
+  width: 90%;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+.section { padding: 100px 0; }
+.section-head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 64px;
+}
+.section-head h2 { margin-bottom: 16px; }
+.section-head p { font-size: 1.05rem; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  transition: all var(--trans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn--primary {
+  background: var(--terra);
+  color: var(--white);
+  box-shadow: 0 2px 12px rgba(196, 103, 74, 0.28);
+}
+.btn--primary:hover {
+  background: var(--terra-light);
+  box-shadow: 0 4px 20px rgba(196, 103, 74, 0.38);
+  transform: translateY(-1px);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--terra);
+  border: 1.5px solid var(--terra-pale);
+}
+.btn--outline:hover {
+  border-color: var(--terra);
+  background: var(--peach-pale);
+  transform: translateY(-1px);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--text-mid);
+}
+.btn--full { width: 100%; justify-content: center; }
+
+/* ── Navigation ── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 5%;
+  transition: background var(--trans), box-shadow var(--trans), padding var(--trans);
+}
+.nav.scrolled {
+  background: rgba(250, 244, 238, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--border);
+  padding: 14px 5%;
+}
+.nav__logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  transition: color var(--trans);
+}
+.nav__logo:hover { color: var(--terra); }
+.nav__links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav__links a {
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  transition: color var(--trans);
+  position: relative;
+}
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--terra);
+  transition: width var(--trans);
+}
+.nav__links a:hover { color: var(--terra); }
+.nav__links a:hover::after { width: 100%; }
+.nav__cart-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  color: var(--text-mid);
+  transition: all var(--trans);
+}
+.nav__cart-btn:hover {
+  background: var(--peach-light);
+  color: var(--terra);
+}
+.nav__cart-count {
+  position: absolute;
+  top: 4px; right: 4px;
+  min-width: 18px; height: 18px;
+  background: var(--terra);
+  color: var(--white);
+  border-radius: var(--radius-full);
+  font-size: 0.65rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all var(--trans);
+}
+.nav__cart-count.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+.nav__burger span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--text-mid);
+  transition: all var(--trans);
+  border-radius: 2px;
+}
+.nav__burger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav__burger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav__burger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 140px 5% 100px;
+  position: relative;
+  overflow: hidden;
+  gap: 60px;
+}
+.hero__blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+.blob--1 {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, var(--peach-light), transparent 70%);
+  top: -100px; right: -80px;
+  animation: blobFloat 12s ease-in-out infinite;
+}
+.blob--2 {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, var(--terra-pale), transparent 70%);
+  bottom: 0; left: -60px;
+  animation: blobFloat 16s ease-in-out infinite reverse;
+}
+.blob--3 {
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, var(--beige), transparent 70%);
+  top: 40%; left: 40%;
+  animation: blobFloat 10s ease-in-out infinite 2s;
+}
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(20px, -30px) scale(1.04); }
+  66%       { transform: translate(-15px, 15px) scale(0.97); }
+}
+.hero__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  max-width: 600px;
+}
+.hero__content h1 { margin-bottom: 20px; }
+.hero__sub {
+  font-size: 1.1rem;
+  max-width: 480px;
+  margin-bottom: 40px;
+  color: var(--text-mid);
+}
+.hero__cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+/* Hero visual — abstract plate/pastry motif */
+.hero__visual {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: clamp(260px, 36vw, 420px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__plate {
+  position: relative;
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__plate-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid;
+  animation: rotateSlow linear infinite;
+}
+.hero__plate-ring--3 {
+  width: 100%; height: 100%;
+  border-color: var(--beige);
+  animation-duration: 40s;
+}
+.hero__plate-ring--2 {
+  width: 74%; height: 74%;
+  border-color: var(--terra-pale);
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+.hero__plate-ring--1 {
+  width: 50%; height: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--peach-light), var(--terra-pale));
+  border-color: transparent;
+  animation-duration: 20s;
+  box-shadow: 0 8px 40px rgba(196, 103, 74, 0.18);
+}
+.hero__plate-center {
+  position: absolute;
+  width: 18%; height: 18%;
+  background: var(--terra-pale);
+  border-radius: 50%;
+  z-index: 2;
+}
+.hero__plate-dot {
+  width: 50%; height: 50%;
+  background: var(--terra);
+  border-radius: 50%;
+  margin: auto;
+  margin-top: 25%;
+}
+.hero__petal {
+  position: absolute;
+  width: 12%; height: 28%;
+  background: var(--peach-light);
+  border-radius: var(--radius-full);
+  opacity: 0.7;
+  z-index: 1;
+}
+.hero__petal--1 { top: 8%; left: 44%; transform: rotate(0deg);    animation: petalFloat 6s ease-in-out infinite; }
+.hero__petal--2 { top: 44%; right: 8%; transform: rotate(90deg);   animation: petalFloat 6s ease-in-out infinite 1.5s; }
+.hero__petal--3 { bottom: 8%; left: 44%; transform: rotate(180deg); animation: petalFloat 6s ease-in-out infinite 3s; }
+.hero__petal--4 { top: 44%; left: 8%; transform: rotate(270deg);   animation: petalFloat 6s ease-in-out infinite 4.5s; }
+@keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes petalFloat {
+  0%, 100% { transform: rotate(var(--r, 0deg)) scale(1); }
+  50%       { transform: rotate(var(--r, 0deg)) scale(1.08) translateY(-4px); }
+}
+
+/* ── Creations ── */
+.creations-section { background: var(--bg-alt); }
+.creations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 20px;
+}
+.creation-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--trans), box-shadow var(--trans);
+  display: flex;
+  flex-direction: column;
+}
+.creation-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+.creation-card--tall { grid-row: span 2; }
+.creation-card--wide { grid-column: span 2; }
+.creation-card__img {
+  width: 100%;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.creation-card:not(.creation-card--tall) .creation-card__img { height: 200px; }
+.creation-card--tall .creation-card__img { flex: 1; min-height: 260px; }
+.creation-card--wide .creation-card__img { height: 220px; }
+/* Card image CSS art */
+.img--croissant {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 65%, rgba(255,255,255,0.25) 0%, transparent 60%),
+    linear-gradient(160deg, #f5c888 0%, #e8a850 35%, #c8853a 65%, #a86030 100%);
+}
+.img--croissant::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 50%, rgba(255,220,150,0.35) 0%, transparent 70%),
+    repeating-linear-gradient(
+      -30deg,
+      transparent 0px, transparent 14px,
+      rgba(255,255,255,0.07) 14px, rgba(255,255,255,0.07) 16px
+    );
+}
+.img--citron {
+  background: linear-gradient(145deg, #f5e888 0%, #e8d050 40%, #c8b030 70%, #e8e080 100%);
+}
+.img--citron::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 70%; height: 70%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #f8f0a0 0%, #e8d050 60%, transparent 70%);
+  opacity: 0.7;
+}
+.img--financier {
+  background: linear-gradient(150deg, #c89860 0%, #a07840 40%, #804820 70%, #c09060 100%);
+}
+.img--financier::after {
+  content: '';
+  position: absolute;
+  inset: 15% 20%;
+  background: rgba(255,200,120,0.2);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 20px rgba(255,220,160,0.3);
+}
+.img--entremet {
+  background: linear-gradient(135deg, #f5d0b8 0%, #e8a888 30%, #d880a0 60%, #f0c0b0 100%);
+}
+.img--entremet::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 55%; height: 80%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,220,200,0.5) 0%, transparent 70%);
+}
+.img--brioche {
+  background: linear-gradient(140deg, #f8e8c0 0%, #e8c888 35%, #c8a860 65%, #e8d8a0 100%);
+}
+.img--brioche::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse at 50% 50%,
+    transparent 0%, transparent 18%,
+    rgba(255,255,255,0.07) 18%, rgba(255,255,255,0.07) 20%
+  );
+}
+.img--sable {
+  background: linear-gradient(145deg, #e8c8a0 0%, #c8a878 40%, #a88050 70%, #d8b888 100%);
+}
+.img--sable::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 60%; height: 60%;
+  transform: translate(-50%, -50%) rotate(22.5deg);
+  border: 2px solid rgba(255,230,190,0.4);
+  border-radius: 8px;
+  box-shadow: 0 0 0 8px rgba(255,230,190,0.15), 0 0 0 16px rgba(255,230,190,0.08);
+}
+.creation-card__body {
+  padding: 22px 24px 26px;
+}
+.creation-card__body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.creation-card__body p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ── Quote ── */
+.quote-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--terra-pale) 0%, var(--peach-light) 50%, var(--beige) 100%);
+  text-align: center;
+}
+.quote-section blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.quote-section cite {
+  display: block;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-top: 24px;
+}
+
+/* ── Order / Menu ── */
+.order-section { background: var(--bg); }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 60px;
+}
+.menu-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all var(--trans);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.menu-card:hover {
+  border-color: var(--terra-pale);
+  box-shadow: var(--shadow);
+}
+.menu-card__name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.menu-card__desc {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.55;
+  flex: 1;
+}
+.menu-card__unit {
+  font-size: 0.75rem;
+  color: var(--beige-dark);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.menu-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.menu-card__price {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--terra);
+}
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-alt);
+  border-radius: var(--radius-full);
+  padding: 4px 8px;
+}
+.qty-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--text-mid);
+  transition: all var(--trans);
+  line-height: 1;
+}
+.qty-btn:hover {
+  background: var(--terra-pale);
+  color: var(--terra);
+}
+.qty-num {
+  font-size: 0.92rem;
+  font-weight: 500;
+  min-width: 18px;
+  text-align: center;
+  color: var(--text);
+}
+/* Order form */
+.order-form-wrap {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(28px, 5vw, 52px);
+  max-width: 700px;
+  margin: 0 auto;
+  display: none;
+}
+.order-form-wrap h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+.order-summary {
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+.order-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--beige);
+}
+.order-summary-item:last-of-type { border-bottom: none; }
+.order-summary-item span { color: var(--text-mid); }
+.order-summary-item strong { color: var(--text); }
+.order-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--beige);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+}
+.label-opt {
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-light);
+}
+.form-group input,
+.form-group textarea {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 300;
+  transition: border-color var(--trans), box-shadow var(--trans);
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--terra);
+  box-shadow: 0 0 0 3px rgba(196, 103, 74, 0.1);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--beige-dark); }
+
+/* ── About ── */
+.about-section { background: var(--bg-alt); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+/* About visual — abstract composition */
+.about__visual {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 420px;
+}
+.about__ring {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.about__ring--outer {
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at 35% 35%, var(--peach-light), var(--beige));
+}
+.about__ring--mid {
+  width: 68%; height: 68%;
+  background: radial-gradient(circle at 60% 40%, var(--terra-pale), var(--peach-light));
+  box-shadow: 0 12px 48px rgba(196, 103, 74, 0.14);
+}
+.about__ring--inner {
+  width: 36%; height: 36%;
+  background: radial-gradient(circle, var(--terra-light), var(--terra));
+  opacity: 0.6;
+}
+.about__accent {
+  position: absolute;
+  border-radius: 50%;
+}
+.about__accent--1 {
+  width: 28%; height: 28%;
+  background: var(--peach);
+  opacity: 0.5;
+  top: 5%; right: 10%;
+  animation: float1 7s ease-in-out infinite;
+}
+.about__accent--2 {
+  width: 16%; height: 16%;
+  background: var(--terra-pale);
+  bottom: 12%; left: 6%;
+  animation: float1 9s ease-in-out infinite 1s;
+}
+.about__accent--3 {
+  width: 10%; height: 10%;
+  background: var(--beige-dark);
+  top: 30%; right: 2%;
+  animation: float1 5s ease-in-out infinite 2s;
+}
+@keyframes float1 {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+.about__text .eyebrow { margin-bottom: 12px; }
+.about__text h2 { margin-bottom: 22px; }
+.about__text p { margin-bottom: 18px; }
+.about__text .btn { margin-top: 12px; }
+
+/* ── Contact ── */
+.contact-section { background: var(--bg); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+.contact-item {
+  margin-bottom: 32px;
+}
+.contact-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 6px;
+}
+.contact-item a {
+  color: var(--text-mid);
+  font-size: 1rem;
+  transition: color var(--trans);
+}
+.contact-item a:hover { color: var(--terra); }
+.contact-item p { font-size: 0.95rem; line-height: 1.65; }
+.contact-form { display: flex; flex-direction: column; }
+.contact-form .form-group { margin-bottom: 18px; }
+.contact-form .btn { align-self: flex-start; margin-top: 4px; }
+
+/* ── Footer ── */
+.footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.6);
+  padding: 52px 0;
+  text-align: center;
+}
+.footer__inner { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.footer__logo {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.footer__tagline {
+  font-size: 0.85rem;
+  font-style: italic;
+  font-family: var(--font-serif);
+  color: rgba(255,255,255,0.5);
+}
+.footer__copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 8px; }
+
+/* ── Cart Drawer ── */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 32, 16, 0.22);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--trans-slow);
+  backdrop-filter: blur(2px);
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(400px, 92vw);
+  background: var(--bg);
+  z-index: 201;
+  transform: translateX(100%);
+  transition: transform var(--trans-slow) cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 48px rgba(58, 32, 16, 0.14);
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.cart-drawer__head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--text);
+}
+.cart-drawer__close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--text-light);
+  transition: all var(--trans);
+  line-height: 1;
+}
+.cart-drawer__close:hover {
+  background: var(--peach-light);
+  color: var(--terra);
+}
+.cart-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px;
+}
+.cart-empty {
+  color: var(--text-light);
+  font-style: italic;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  text-align: center;
+  margin-top: 40px;
+}
+.cart-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-line__info { flex: 1; }
+.cart-line__name {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text);
+}
+.cart-line__meta {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+.cart-line__price {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--terra);
+  white-space: nowrap;
+}
+.cart-line__remove {
+  color: var(--beige-dark);
+  font-size: 1.1rem;
+  transition: color var(--trans);
+  padding: 4px;
+}
+.cart-line__remove:hover { color: var(--terra); }
+.cart-drawer__foot {
+  padding: 20px 28px 28px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  display: none;
+}
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.cart-total span { font-size: 0.85rem; color: var(--text-light); }
+.cart-total strong {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  z-index: 300;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Reveal animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 5% 80px;
+  }
+  .hero__content { max-width: 100%; }
+  .hero__cta { justify-content: center; }
+  .hero__sub { margin-inline: auto; }
+  .hero__visual { width: min(280px, 70vw); }
+
+  .creations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .creation-card--tall  { grid-row: span 1; }
+  .creation-card--wide  { grid-column: span 2; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about__visual { max-width: 280px; margin: 0 auto; }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+@media (max-width: 640px) {
+  .nav__links { display: none; flex-direction: column; gap: 0; }
+  .nav__links.open {
+    display: flex;
+    position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: rgba(250, 244, 238, 0.97);
+    backdrop-filter: blur(12px);
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(58, 32, 16, 0.08);
+  }
+  .nav__links.open a {
+    padding: 14px 5%;
+    font-size: 0.95rem;
+  }
+  .nav__burger { display: flex; }
+
+  .creations-grid { grid-template-columns: 1fr; }
+  .creation-card--wide  { grid-column: span 1; }
+  .creation-card--tall  { grid-row: span 1; }
+
+  .form-row { grid-template-columns: 1fr; }
+  .section { padding: 72px 0; }
+  .section-head { margin-bottom: 44px; }
+
+  .hero__visual { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#">Maison LS</a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#creations">Creations</a>
+      <a href="#order">Order</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav__cart-btn" id="cartBtn" aria-label="Open basket">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <span class="nav__cart-count" id="cartCount" aria-live="polite">0</span>
+    </button>
+    <button class="nav__burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="home">
+    <div class="hero__blobs" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="blob blob--3"></div>
+    </div>
+    <div class="hero__content">
+      <span class="eyebrow">Handcrafted &middot; Made to order</span>
+      <h1>Baked with <em>heart</em>,<br/>shared with joy.</h1>
+      <p class="hero__sub">Small-batch creations made from the finest seasonal ingredients — because every bite should feel like a little celebration.</p>
+      <div class="hero__cta">
+        <a href="#order" class="btn btn--primary">Order Now</a>
+        <a href="#creations" class="btn btn--outline">Our Creations</a>
+      </div>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__plate">
+        <div class="hero__plate-ring hero__plate-ring--3"></div>
+        <div class="hero__plate-ring hero__plate-ring--2"></div>
+        <div class="hero__plate-ring hero__plate-ring--1"></div>
+        <div class="hero__plate-center">
+          <div class="hero__plate-dot"></div>
+        </div>
+        <div class="hero__petal hero__petal--1"></div>
+        <div class="hero__petal hero__petal--2"></div>
+        <div class="hero__petal hero__petal--3"></div>
+        <div class="hero__petal hero__petal--4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Creations ── -->
+  <section class="section creations-section" id="creations">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our craft</span>
+        <h2>Seasonal Creations</h2>
+        <p>Each piece is handmade to order. No shortcuts — just slow, intentional baking.</p>
+      </div>
+      <div class="creations-grid">
+        <div class="creation-card creation-card--tall">
+          <div class="creation-card__img img--croissant"></div>
+          <div class="creation-card__body">
+            <h3>Croissants au Beurre</h3>
+            <p>Flaky, buttery layers that shatter just right — made with AOP butter and a 72-hour dough.</p>
+          </div>
+        </div>
+        <div class="creation-card">
+          <div class="creation-card__img img--citron"></div>
+          <div class="creation-card__body">
+            <h3>Tarte au Citron</h3>
+            <p>Silky lemon curd in a crisp, golden shell, topped with a gentle meringue flame.</p>
+          </div>
+        </div>
+        <div class="creation-card">
+          <div class="creation-card__img img--financier"></div>
+          <div class="creation-card__body">
+            <h3>Financiers</h3>
+            <p>Brown butter, almond meal and a pinch of fleur de sel — the perfect two-bite treat.</p>
+          </div>
+        </div>
+        <div class="creation-card creation-card--wide">
+          <div class="creation-card__img img--entremet"></div>
+          <div class="creation-card__body">
+            <h3>Entremet Pêche &amp; Rose</h3>
+            <p>Delicate peach mousse, rose-scented jelly, and a light almond dacquoise base.</p>
+          </div>
+        </div>
+        <div class="creation-card">
+          <div class="creation-card__img img--brioche"></div>
+          <div class="creation-card__body">
+            <h3>Brioche Tressée</h3>
+            <p>Cloud-soft and pillowy, perfumed with orange blossom water and a touch of honey.</p>
+          </div>
+        </div>
+        <div class="creation-card">
+          <div class="creation-card__img img--sable"></div>
+          <div class="creation-card__body">
+            <h3>Sablés Floraux</h3>
+            <p>Hand-pressed shortbread adorned with dried flowers. Beautiful and delicious.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quote ── -->
+  <section class="quote-section" aria-hidden="true">
+    <div class="container">
+      <blockquote>
+        "The smell of good bread baking, like the sound of lightly flowing water,<br class="br-md" /> is indescribable in its evocation of innocence and delight."
+        <cite>— M.F.K. Fisher</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ── Order ── -->
+  <section class="section order-section" id="order">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Place an order</span>
+        <h2>What would you like?</h2>
+        <p>Select items below, then fill in your details. All orders are confirmed within 24 hours.</p>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="order-form-wrap" id="orderFormWrap">
+        <h3>Complete your order</h3>
+        <div class="order-summary" id="orderSummary"></div>
+        <form class="order-form" id="orderForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First name</label>
+              <input type="text" id="fname" name="fname" required placeholder="Sophie" autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last name</label>
+              <input type="text" id="lname" name="lname" required placeholder="Martin" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" required placeholder="sophie@example.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone <span class="label-opt">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="+33 6 00 00 00 00" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="pickdate">Preferred pickup date</label>
+            <input type="date" id="pickdate" name="pickdate" required />
+          </div>
+          <div class="form-group">
+            <label for="notes">Special requests <span class="label-opt">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Allergies, dedications, packaging preferences…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Send Order Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about__visual" aria-hidden="true">
+        <div class="about__ring about__ring--outer"></div>
+        <div class="about__ring about__ring--mid"></div>
+        <div class="about__ring about__ring--inner"></div>
+        <div class="about__accent about__accent--1"></div>
+        <div class="about__accent about__accent--2"></div>
+        <div class="about__accent about__accent--3"></div>
+      </div>
+      <div class="about__text">
+        <span class="eyebrow">The story</span>
+        <h2>Made with care, <em>always</em>.</h2>
+        <p>Maison LS was born from a simple belief: that a well-made pastry can transform an ordinary moment into something truly memorable. Every recipe is tested, tweaked and tasted until it feels just right.</p>
+        <p>We work in small batches, sourcing local and seasonal ingredients whenever possible. There are no shortcuts — just patience, butter, and a whole lot of love.</p>
+        <a href="#contact" class="btn btn--outline">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Say hello</span>
+        <h2>Contact us</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <a href="mailto:hello@maisonls.com">hello@maisonls.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Instagram</span>
+            <a href="#">@maisonls_boulangerie</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Orders</span>
+            <p>Please order 48–72 hours in advance. Custom orders and special occasions welcome.</p>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Pickup</span>
+            <p>By appointment at our home kitchen. Location shared upon confirmation.</p>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="c-name">Name</label>
+            <input type="text" id="c-name" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" required placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" rows="4" required placeholder="Your message…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__logo" href="#">Maison LS</a>
+      <p class="footer__tagline">Small batches. Big love.</p>
+      <p class="footer__copy">&copy; 2026 Maison LS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ── Cart Drawer ── -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping basket">
+    <div class="cart-drawer__head">
+      <h3>Your basket</h3>
+      <button class="cart-drawer__close" id="cartClose" aria-label="Close basket">&times;</button>
+    </div>
+    <div class="cart-drawer__body" id="cartBody">
+      <p class="cart-empty">Your basket is empty.</p>
+    </div>
+    <div class="cart-drawer__foot" id="cartFoot">
+      <div class="cart-total">
+        <span>Estimated total</span>
+        <strong id="cartTotal">€0.00</strong>
+      </div>
+      <a href="#order" class="btn btn--primary btn--full" id="cartCheckout">Go to order form</a>
+    </div>
+  </aside>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/* ─────────────────────────────────────────────
+   Maison LS — Script
+───────────────────────────────────────────── */
+
+'use strict';
+
+// ── Menu data ──────────────────────────────────
+const MENU = [
+  { id: 1, name: 'Croissant au Beurre',    desc: 'Flaky, buttery, 72-hour dough.',           price: 3.50,  unit: 'per piece' },
+  { id: 2, name: 'Pain au Chocolat',        desc: 'Dark chocolate, crisp golden shell.',      price: 3.80,  unit: 'per piece' },
+  { id: 3, name: 'Tarte au Citron',         desc: 'Silky lemon curd, meringue crown.',        price: 5.50,  unit: 'per slice' },
+  { id: 4, name: 'Financiers',              desc: 'Brown butter, almond, fleur de sel.',      price: 8.00,  unit: 'box of 6' },
+  { id: 5, name: 'Sablés Floraux',          desc: 'Hand-pressed floral shortbread.',          price: 14.00, unit: 'box of 12' },
+  { id: 6, name: 'Brioche Tressée',         desc: 'Cloud-soft, orange blossom scented.',      price: 12.00, unit: 'whole loaf' },
+  { id: 7, name: 'Entremet Pêche & Rose',   desc: 'Peach mousse, rose jelly, dacquoise.',     price: 24.00, unit: '6 servings' },
+  { id: 8, name: 'Cake Marbré',             desc: 'Vanilla & chocolate swirl, very moist.',   price: 18.00, unit: 'whole cake' },
+];
+
+// ── State ──────────────────────────────────────
+const cart = {}; // { id: quantity }
+
+// ── DOM refs ───────────────────────────────────
+const menuGrid       = document.getElementById('menuGrid');
+const cartBtn        = document.getElementById('cartBtn');
+const cartCount      = document.getElementById('cartCount');
+const cartDrawer     = document.getElementById('cartDrawer');
+const cartOverlay    = document.getElementById('cartOverlay');
+const cartClose      = document.getElementById('cartClose');
+const cartBody       = document.getElementById('cartBody');
+const cartFoot       = document.getElementById('cartFoot');
+const cartTotal      = document.getElementById('cartTotal');
+const cartCheckout   = document.getElementById('cartCheckout');
+const orderFormWrap  = document.getElementById('orderFormWrap');
+const orderSummary   = document.getElementById('orderSummary');
+const orderForm      = document.getElementById('orderForm');
+const contactForm    = document.getElementById('contactForm');
+const toast          = document.getElementById('toast');
+const nav            = document.getElementById('nav');
+const navBurger      = document.getElementById('navBurger');
+const navLinks       = document.getElementById('navLinks');
+
+// ── Render menu ────────────────────────────────
+function renderMenu() {
+  menuGrid.innerHTML = MENU.map(item => `
+    <div class="menu-card reveal" data-id="${item.id}">
+      <div class="menu-card__name">${item.name}</div>
+      <div class="menu-card__desc">${item.desc}</div>
+      <div class="menu-card__unit">${item.unit}</div>
+      <div class="menu-card__footer">
+        <span class="menu-card__price">€${item.price.toFixed(2)}</span>
+        <div class="qty-control" role="group" aria-label="Quantity for ${item.name}">
+          <button class="qty-btn qty-minus" data-id="${item.id}" aria-label="Remove one ${item.name}">−</button>
+          <span class="qty-num" id="qty-${item.id}">0</span>
+          <button class="qty-btn qty-plus" data-id="${item.id}" aria-label="Add one ${item.name}">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+// ── Quantity controls ──────────────────────────
+menuGrid.addEventListener('click', e => {
+  const plus  = e.target.closest('.qty-plus');
+  const minus = e.target.closest('.qty-minus');
+  if (!plus && !minus) return;
+
+  const id   = parseInt((plus || minus).dataset.id, 10);
+  const item = MENU.find(m => m.id === id);
+  if (!item) return;
+
+  if (plus)  { cart[id] = (cart[id] || 0) + 1; }
+  if (minus) { cart[id] = Math.max(0, (cart[id] || 0) - 1); if (cart[id] === 0) delete cart[id]; }
+
+  document.getElementById(`qty-${id}`).textContent = cart[id] || 0;
+  updateCartUI();
+  if (plus) showToast(`${item.name} added to basket`);
+});
+
+// ── Cart UI ────────────────────────────────────
+function updateCartUI() {
+  const totalQty   = Object.values(cart).reduce((s, q) => s + q, 0);
+  const totalPrice = Object.entries(cart).reduce((s, [id, qty]) => {
+    const item = MENU.find(m => m.id === parseInt(id, 10));
+    return s + (item ? item.price * qty : 0);
+  }, 0);
+
+  // Nav count badge
+  cartCount.textContent = totalQty;
+  cartCount.classList.toggle('visible', totalQty > 0);
+
+  // Drawer body
+  if (totalQty === 0) {
+    cartBody.innerHTML = '<p class="cart-empty">Your basket is empty.</p>';
+    cartFoot.style.display = 'none';
+  } else {
+    cartBody.innerHTML = Object.entries(cart).map(([id, qty]) => {
+      const item = MENU.find(m => m.id === parseInt(id, 10));
+      if (!item) return '';
+      return `
+        <div class="cart-line">
+          <div class="cart-line__info">
+            <div class="cart-line__name">${item.name}</div>
+            <div class="cart-line__meta">×${qty} &nbsp;·&nbsp; ${item.unit}</div>
+          </div>
+          <div class="cart-line__price">€${(item.price * qty).toFixed(2)}</div>
+          <button class="cart-line__remove" data-id="${id}" aria-label="Remove ${item.name}">×</button>
+        </div>`;
+    }).join('');
+    cartFoot.style.display = 'block';
+    cartTotal.textContent = `€${totalPrice.toFixed(2)}`;
+  }
+
+  // Order form section
+  if (totalQty > 0) {
+    orderFormWrap.style.display = 'block';
+    renderOrderSummary(totalPrice);
+  } else {
+    orderFormWrap.style.display = 'none';
+  }
+}
+
+// Remove from drawer
+cartBody.addEventListener('click', e => {
+  const btn = e.target.closest('.cart-line__remove');
+  if (!btn) return;
+  const id = parseInt(btn.dataset.id, 10);
+  delete cart[id];
+  // Reset qty display in menu
+  const qtyEl = document.getElementById(`qty-${id}`);
+  if (qtyEl) qtyEl.textContent = '0';
+  updateCartUI();
+});
+
+// ── Order summary ──────────────────────────────
+function renderOrderSummary(totalPrice) {
+  const lines = Object.entries(cart).map(([id, qty]) => {
+    const item = MENU.find(m => m.id === parseInt(id, 10));
+    if (!item) return '';
+    return `
+      <div class="order-summary-item">
+        <span>${item.name} ×${qty}</span>
+        <strong>€${(item.price * qty).toFixed(2)}</strong>
+      </div>`;
+  }).join('');
+  orderSummary.innerHTML = `
+    ${lines}
+    <div class="order-summary-total">
+      <span>Total</span>
+      <strong>€${totalPrice.toFixed(2)}</strong>
+    </div>`;
+}
+
+// ── Cart drawer toggle ─────────────────────────
+function openCart() {
+  cartDrawer.classList.add('open');
+  cartOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  cartDrawer.classList.remove('open');
+  cartOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+cartBtn.addEventListener('click', openCart);
+cartClose.addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+cartCheckout.addEventListener('click', () => {
+  closeCart();
+  document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ── Order form submit ──────────────────────────
+orderForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (Object.keys(cart).length === 0) {
+    showToast('Please select at least one item.');
+    return;
+  }
+  // In a real implementation, this would POST to a server.
+  showToast('Order sent! We will confirm within 24 hours.');
+  orderForm.reset();
+  Object.keys(cart).forEach(id => {
+    delete cart[id];
+    const qtyEl = document.getElementById(`qty-${id}`);
+    if (qtyEl) qtyEl.textContent = '0';
+  });
+  updateCartUI();
+  orderFormWrap.style.display = 'none';
+});
+
+// ── Contact form submit ────────────────────────
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  showToast('Message sent! We\'ll get back to you soon.');
+  contactForm.reset();
+});
+
+// ── Toast ──────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  toast.textContent = msg;
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ── Nav scroll behaviour ───────────────────────
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ── Mobile nav toggle ──────────────────────────
+navBurger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navBurger.classList.toggle('active', open);
+  navBurger.setAttribute('aria-expanded', open);
+});
+// Close mobile nav on link click
+navLinks.addEventListener('click', e => {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('open');
+    navBurger.classList.remove('active');
+  }
+});
+
+// ── Scroll reveal ──────────────────────────────
+function observeReveal() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+}
+
+// Add reveal class to main sections
+document.querySelectorAll(
+  '.creation-card, .section-head, .about__text, .about__visual, .contact-info, .contact-form, .quote-section blockquote'
+).forEach(el => el.classList.add('reveal'));
+
+// ── Set min pickup date (tomorrow) ────────────
+const pickdate = document.getElementById('pickdate');
+if (pickdate) {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 2);
+  pickdate.min = tomorrow.toISOString().split('T')[0];
+}
+
+// ── Init ───────────────────────────────────────
+renderMenu();
+observeReveal();
+</script>
+</body>
+</html>
